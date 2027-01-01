@@ -121,6 +121,21 @@ input[type=checkbox]:checked:before{margin-left:auto;background:#0e2530}
 .outbar button{flex:1}
 #locked{color:#b3c1d5;background:transparent;border-color:#344158}
 #locked svg{width:16px;color:var(--gold)}
+.pro-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 19px 12px;border-top:1px solid var(--line);background:#111a29}
+button[data-lock]{height:31px;padding:0 9px;font-size:12px;font-weight:600;gap:5px;color:#c7d4e8;background:#172235;border:1px dashed #3d5270;border-radius:6px;justify-content:flex-start}
+button[data-lock]:hover{border-style:solid;border-color:var(--gold);background:#223047;color:#fff7e3}
+button[data-lock] .icon{width:13px;height:13px;color:var(--gold)}
+.pro-tag{margin-left:auto;font:700 8.5px/1 var(--mono);letter-spacing:.5px;padding:2px 4px;border-radius:3px;color:#062125;background:var(--gold)}
+#exportToast{position:fixed;bottom:18px;right:18px;width:min(390px,calc(100vw - 28px));padding:13px 15px;background:#162033;border:1px solid #755735;border-radius:10px;box-shadow:0 12px 36px #020815b8;z-index:8;font-size:13px;line-height:1.45;color:#eff5ff}
+#exportToast .toast-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+#exportToast strong{color:var(--cyan);font:700 12.5px var(--mono)}
+#exportToast p{margin:0 0 9px;color:#c1cde0;font-size:12.5px;line-height:1.45}
+#exportToast .toast-links{display:flex;flex-wrap:wrap;gap:8px}
+#exportToast .toast-links a{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:6px 10px;border-radius:6px;text-decoration:none}
+#exportToast .toast-links a.cta-bundle{background:var(--gold);color:#211a0e}
+#exportToast .toast-links a.cta-single{background:#202d42;color:#e6eefc;border:1px solid #3f5473}
+#exportToast .toast-close{padding:0;width:24px;height:24px;border:0;background:transparent;color:var(--faint);font-size:17px;line-height:1}
+#exportToast .toast-close:hover{color:#fff;background:transparent}
 .library{padding:12px 18px 15px}
 .libHead{margin-bottom:12px}
 .categories{gap:4px}
@@ -152,7 +167,7 @@ dialog strong{color:var(--ivory)}
 @media(max-width:1120px){.wrap{width:96%}.desk{grid-template-columns:minmax(338px,35%) minmax(0,1fr);gap:14px}.params{gap:18px}.minor{display:none}.strip,.outbar{padding-inline:12px}.outbar button{padding:0 9px}.settings{padding-inline:14px}.font-select{width:220px}.brand{gap:10px}h1{font-size:19px}#glyphs{gap:4px}#swatches{gap:7px}.tools{width:52px}}
 @media(max-width:980px){.params{grid-template-columns:1fr 1fr;gap:12px 30px}.effects{display:flex;justify-content:space-between;gap:8px}.effects small{display:none}.effects label{gap:5px}#swatches{justify-content:flex-start}.outbar button{font-size:13px;gap:5px}.outbar{gap:6px}.outbar .icon{width:15px}.bar{padding:0 10px}.tabs{gap:2px}#glyphs{grid-template-columns:repeat(13,1fr)}.font-select{width:203px}header>.wrap{gap:8px}.quiet{font-size:12px}.settings{padding:12px}.desk{grid-template-columns:320px minmax(0,1fr)}.strip{padding-inline:8px}.strip .quiet{gap:3px}.square{width:28px}.tools{width:47px}.sceneSelect select{font-size:12px}.categories button{padding:0 8px}}
 @media(max-width:810px){header>.wrap{height:auto;flex-wrap:wrap;padding:12px 0}.font-select{order:3;width:100%}.desk{grid-template-columns:1fr}.wrap{width:94%}.bench{min-height:333px}.tools{width:56px}.desk{margin-block:12px}.strip{min-height:54px;padding:10px 14px}.minor{display:inline}#viewport{min-height:clamp(160px,32vw,230px)}.outbar{min-height:55px}.library{padding:13px}.strip .quiet{gap:6px;padding-inline:8px}.effects{justify-content:flex-start;gap:20px}.matHead{top:10px}.message{gap:9px}.params{margin-top:13px}.libHead{flex-wrap:wrap}}
-@media(max-width:590px){.brand>svg{width:32px;height:32px}h1{font-size:16px}.studio{font-size:9px;letter-spacing:1.3px}.brand{gap:7px}.pill{font-size:11px;height:29px;padding:0 9px}nav.row{gap:1px}#help{width:26px}.libHead{gap:9px}.categories{width:100%;justify-content:flex-start;flex-wrap:wrap}.categories button{padding:0 10px}#glyphs{grid-template-columns:repeat(7,1fr);gap:6px}.effects{justify-content:space-between;gap:5px}.params{gap:12px 18px}.bar{min-height:45px}.tabs{height:44px}.tabs button{font-size:13px;padding:0 3px;gap:5px}.sceneSelect{width:35px}.sceneSelect select{color:transparent;padding:0}.sceneSelect option{color:white}.sceneSelect svg:last-child{display:none}.outbar button{font-size:12px;padding:0 5px}.outbar button svg{display:none}.strip .minor{display:none}footer.row{flex-direction:column;gap:6px}.quiet{padding:0 3px}.tools{width:47px}.strip{padding-inline:9px}.bench{min-height:276px}.params{font-size:12px}#swatches{gap:6px}#swatches button,.custom{height:18px;width:18px}.effects input{width:26px;height:16px}.effects input:before{height:10px;width:10px}.settings{padding:12px 10px}.library{padding-inline:11px}}
+@media(max-width:590px){.pro-row{grid-template-columns:1fr;padding-inline:12px}.brand>svg{width:32px;height:32px}h1{font-size:16px}.studio{font-size:9px;letter-spacing:1.3px}.brand{gap:7px}.pill{font-size:11px;height:29px;padding:0 9px}nav.row{gap:1px}#help{width:26px}.libHead{gap:9px}.categories{width:100%;justify-content:flex-start;flex-wrap:wrap}.categories button{padding:0 10px}#glyphs{grid-template-columns:repeat(7,1fr);gap:6px}.effects{justify-content:space-between;gap:5px}.params{gap:12px 18px}.bar{min-height:45px}.tabs{height:44px}.tabs button{font-size:13px;padding:0 3px;gap:5px}.sceneSelect{width:35px}.sceneSelect select{color:transparent;padding:0}.sceneSelect option{color:white}.sceneSelect svg:last-child{display:none}.outbar button{font-size:12px;padding:0 5px}.outbar button svg{display:none}.strip .minor{display:none}footer.row{flex-direction:column;gap:6px}.quiet{padding:0 3px}.tools{width:47px}.strip{padding-inline:9px}.bench{min-height:276px}.params{font-size:12px}#swatches{gap:6px}#swatches button,.custom{height:18px;width:18px}.effects input{width:26px;height:16px}.effects input:before{height:10px;width:10px}.settings{padding:12px 10px}.library{padding-inline:11px}}
 @media(max-width:390px){.strip .quiet svg,.brand svg{display:none}.params{gap:10px}.effects{display:grid;grid-template-columns:1fr}.effects label{gap:3px}.outbar{padding-inline:6px;gap:4px}.outbar button{font-size:11px}.square{width:26px}.strip .quiet{padding-inline:5px}.categories button{padding-inline:7px}}
 </style>
 </head>
@@ -247,7 +262,12 @@ dialog strong{color:var(--ivory)}
    <div class="outbar row">
     <button id="banner" class="primary"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 16v5h16v-5M12 3v12l-5-5m5 5 5-5"/></svg>Banner PNG</button>
     <button id="atlas"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Atlas PNG</button>
-    <button id="locked"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>Engine files</button>
+    <button id="locked" data-lock title="Unlock engine metrics and BMFont export in Full Edition"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>Engine files<span class="pro-tag">PRO</span></button>
+   </div>
+   <div class="pro-row">
+    <button type="button" data-lock title="Tune custom letter-pair kerning in Full Edition"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>Kerning Pairs<span class="pro-tag">PRO</span></button>
+    <button type="button" data-lock title="Export BMFont .fnt and engine metrics in Full Edition"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>BMFont .fnt<span class="pro-tag">PRO</span></button>
+    <button type="button" data-lock title="Save and reload editable font projects in Full Edition"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>Project Save<span class="pro-tag">PRO</span></button>
    </div>
   </section>
  </div>
@@ -261,6 +281,14 @@ dialog strong{color:var(--ivory)}
  <footer class="row"><span id="tip">Click or drag to draw. Right-click to erase.</span><span class="row"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v7q0 6 8 10 8-4 8-10V5zM8 12l3 3 5-6"/></svg>Local only<span class="dot"></span>Free Edition</span></footer>
 </main>
 <div role="status" id="toast" hidden></div>
+<div id="exportToast" role="status" aria-live="polite" hidden>
+ <div class="toast-head"><strong id="exportToastTitle">PNG saved</strong><button type="button" class="toast-close" id="exportToastClose" aria-label="Dismiss upgrade tip">&times;</button></div>
+ <p>Winter Sale 2026 ends Jan 5, 2027. Unlock kerning pairs, BMFont .fnt exports &amp; editable projects:</p>
+ <div class="toast-links">
+  <a class="cta-bundle" target="_blank" rel="noopener noreferrer" href="https://itch.io/s/255020/winter-sale-2026-pixel-dev-trio">Pixel Dev Trio $12 (-52%) ↗</a>
+  <a class="cta-single" target="_blank" rel="noopener noreferrer" href="https://relaycraftstudio.gumroad.com/l/pixel-font-atlas-maker/ICEBREAK40?utm_source=github_pages&amp;utm_medium=webapp&amp;utm_campaign=icebreak_7d">Gumroad $4.20 (-40%) ↗</a>
+ </div>
+</div>
 <dialog id="guide">
  <div class="row"><h2>From a letter to a game title</h2><button class="iconBtn close" aria-label="Close"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button></div>
  <p>Choose a character below the editor. Drag to fill cells, click a lit cell to erase it, or use the eraser. Right-drag always erases. Shift moves the design one cell and clips the edge. Undo brings it back.</p>
@@ -505,6 +533,7 @@ function saveFile(blob,name){
   a.href=URL.createObjectURL(blob);a.download=name;
   document.body.append(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  showExportToast(name);
 }
 function savePNG(image,name){
   image.toBlob(blob=>blob?saveFile(blob,name):say("Could not save this image. Try a smaller scale."),"image/png");
@@ -519,7 +548,13 @@ const original=faces.map(f=>({...f.glyphs}));
 const historyByFace=new WeakMap();
 let face,letter="A",clipboard=null,draw=true,stroke=null,hover=null,cursor=[0,0],pad=14,step=1;
 let pairShift=()=>0;
-let toastTimer;
+let toastTimer, exportToastTimer;
+function showExportToast(name){
+ $("exportToastTitle").textContent="Saved "+name;
+ $("exportToast").hidden=false;
+ clearTimeout(exportToastTimer);
+ exportToastTimer=setTimeout(()=>$("exportToast").hidden=true,10000);
+}
 function say(message){
   clearTimeout(toastTimer);
   $("toast").textContent=message;$("toast").hidden=false;
@@ -738,7 +773,8 @@ function start(){
 }
 
 function setupEdition(){
-  $("locked").onclick=()=>$("offer").showModal();
+  for(const el of document.querySelectorAll("[data-lock]"))el.onclick=()=>$("offer").showModal();
+  $("exportToastClose").onclick=()=>$("exportToast").hidden=true;
   $("atlas").onclick=()=>savePNG(makeAtlas().image,"font_atlas_free.png");
 }
 
