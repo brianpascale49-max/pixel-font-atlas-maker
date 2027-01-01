@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Retro Pixel Font &amp; Bitmap Atlas Maker | Free Edition</title>
+<link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0b101b;--panel:#141d2d;--line:#29364b;--field:#0c1422;--cyan:#59e6de;--ivory:#fff1cd;--faint:#9aaec7;--gold:#ffcd79;--gap:clamp(12px,2vh,24px);--mono:Consolas,"Liberation Mono",monospace}
+body{margin:0;background:var(--bg);color:#eff5ff;font:14px/1.4 "Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select,input,textarea,a{font:inherit;color:inherit;outline-offset:3px}
+button,select,input[type=range],input[type=checkbox],input[type=color],a{cursor:pointer}
+:focus-visible,.custom:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+button,.buy{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;padding:0 14px;height:38px;border-radius:7px;background:#202d42;border:1px solid #34455e;color:#e6eefc;white-space:nowrap;touch-action:manipulation}
+button:hover:not(:disabled),.buy:hover{color:white;background:#2c3f5b;border-color:#506786}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.4;cursor:default}
+button.primary,.buy{background:var(--cyan);border-color:transparent;color:#062125}
+button.primary:hover:not(:disabled),.buy:hover{background:#92fff4;color:#0e2633;border-color:transparent}
+.icon{width:18px;height:18px;flex-shrink:0;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.iconBtn,.quiet,.tabs button,.categories button{border:1px solid transparent;background:transparent;color:#afbed4;padding:0 8px;height:32px;border-radius:6px}
+.iconBtn{padding:0;width:32px}
+h1,h2,h3,p{margin:0}
+h1{font-size:21px;line-height:1.15;letter-spacing:-.75px;font-weight:700}
+h2{font-size:15px;line-height:1.25;letter-spacing:-.25px;font-weight:650}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tight{gap:4px}
+.wrap{width:min(1380px,94%);margin:auto}
+header{border-bottom:1px solid #202c40;background:#0e1522}
+header>.wrap{height:72px;gap:22px}
+.brand{gap:13px}
+.studio{margin-top:5px;letter-spacing:2.2px;color:#8fa7c4;font:600 10px/1 var(--mono)}
+.font-select, .sceneSelect{position:relative;justify-content:flex-start;gap:6px}
+select{appearance:none;border-radius:7px;background:var(--field);border:1px solid var(--line);padding:0 32px 0 40px;height:39px;font-weight:600;font-size:14px;width:100%}
+select:hover{border-color:#546b8d}option{background:var(--panel)}
+.font-select{width:245px}
+.font-select select{background:#172133}
+.font-select b,.font-select svg,.sceneSelect svg{position:absolute;pointer-events:none;left:13px}
+.font-select b{font:bold 17px Georgia;color:var(--cyan)}
+.font-select .icon,.sceneSelect svg:last-child{width:15px;left:auto;right:11px}
+nav{justify-content:flex-end;gap:6px}
+nav .iconBtn .icon{width:20px;height:20px}
+.pill{display:inline-flex;align-items:center;height:32px;border-radius:20px;text-decoration:none;border:1px solid #755735;color:var(--gold);background:#2b241e;font-size:13px;letter-spacing:.15px;font-weight:600;padding:0 14px;white-space:nowrap}
+.pill:hover{background:#473421}
+.desk{margin:var(--gap) auto;display:grid;grid-template-columns:minmax(374px,35%) minmax(0,1fr);gap:var(--gap)}
+.panel{border:1px solid var(--line);background:var(--panel);border-radius:12px;box-shadow:0 3px 16px #0408141a;min-width:0}
+.work,.preview{display:flex;flex-direction:column;overflow:hidden}
+.bar{min-height:52px;padding:0 16px;border-bottom:1px solid var(--line)}
+.heading{gap:10px}
+.heading .icon{color:var(--cyan)}
+.rule{width:1px;height:16px;background:var(--line);margin:0 6px}
+.bench{display:flex;flex:auto;min-height:290px}
+.tools{width:60px;display:flex;flex-direction:column;align-items:center;padding:15px 0;gap:7px;background:#111a29;border-right:1px solid var(--line)}
+.tools button{width:36px;height:36px}
+.tools [aria-pressed=true],.tools [aria-pressed=true]:hover:not(:disabled){background:#193b46;color:var(--cyan);border-color:#2b7079}
+.tools .icon{width:19px;height:19px}
+.separator{width:23px;border-top:1px solid var(--line);margin:4px auto}
+#clear:hover{color:#ff8e80}
+.mat{flex:1;position:relative;min-width:0;background:radial-gradient(#21314a 1px,transparent 1px) center/14px 14px,var(--field)}
+.matHead{position:absolute;top:13px;left:16px;right:16px;font:12px var(--mono);color:#97afcc}
+.matHead strong{color:var(--ivory);font-size:14px;margin-right:4px}
+#area{position:absolute;inset:31px 10px 8px;display:grid;place-items:center}
+#grid{touch-action:none;cursor:crosshair;display:block;max-width:100%}
+.strip,.outbar{border-top:1px solid var(--line);min-height:67px;padding:12px 16px}
+.minor,.quiet{font-size:13px}
+.minor{margin-right:4px;color:var(--faint)}
+.square{width:30px;height:31px;border-radius:6px;padding:0;background:#1b283c}
+.square .icon{width:16px}
+.quiet{gap:5px;padding:0 5px}
+.quiet .icon{width:16px}
+.tabs{gap:8px;height:51px}
+.tabs button{font-size:14px;font-weight:600;border:0;border-radius:0;padding:0 4px;height:100%;position:relative;gap:8px}
+.tabs button[aria-pressed=true]{color:#f1f6ff}
+.tabs [aria-pressed=true]:after{content:"";position:absolute;height:2px;bottom:-1px;background:var(--cyan);left:0;right:0}
+.led{height:7px;width:7px;background:var(--cyan);border-radius:50%;box-shadow:0 0 9px #50dcdc66}
+.sceneSelect select{padding:0 28px 0 31px;height:31px;background:transparent;color:#c4d3e8;border:1px solid transparent;font-size:13px;font-weight:500}
+.sceneSelect svg{left:7px;color:var(--faint);width:16px}
+.sceneSelect:hover select{border-color:var(--line)}
+#viewport,#lightbox{background:#0a101c;position:relative;display:grid;place-items:center;overflow:hidden;isolation:isolate}
+#viewport{min-height:clamp(190px,calc(100vh - 515px),345px);flex:1}
+#sceneArt,#lightbox .back{z-index:-1;position:absolute;inset:0;width:100%;height:100%}
+canvas{image-rendering:pixelated;display:block}
+#preview,#lightbox .front{position:absolute}
+#preview.atlas{cursor:pointer}
+.checker,#viewport.checker,#lightbox.checker{background:repeating-conic-gradient(#172235 0 25%,#101a2c 0 50%) center/24px 24px}
+#empty{position:absolute;background:#0b101bdd;padding:6px 12px;border-radius:5px;color:#dce5f5}
+.settings{padding:15px 19px 17px}
+.message{height:42px;border:1px solid #34435a;background:var(--field);border-radius:7px;padding:0 13px;gap:13px}
+.message:focus-within{border-color:var(--cyan);box-shadow:0 0 0 2px #4ce9e612}
+.message>span:first-child{font:600 19px Georgia;color:var(--faint)}
+.message span span{font-size:16px}
+textarea{flex:1;min-width:0;background:none;border:0;outline:none!important;resize:none;padding:0;line-height:21px;letter-spacing:.2px;font-size:15px;scrollbar-width:thin}
+.message:has(textarea.multi){height:60px}
+#counter,#count,.details{font:12px var(--mono);color:var(--faint)}
+.params{display:grid;grid-template-columns:1fr 1fr auto auto;gap:clamp(16px,2.55vw,40px);margin-top:18px;font-size:13px;color:#d4deee;font-weight:500}
+.tune{display:grid;grid-template-columns:1fr auto;align-content:space-between;min-width:0}
+output{font:12px/18px var(--mono);color:var(--cyan);text-align:right}
+#hex{color:var(--faint)}
+input[type=range]{grid-column:1/-1;appearance:none;width:100%;min-width:0;height:20px;display:block;margin:6px 0 1px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:8px;background:linear-gradient(90deg,var(--cyan) var(--fill),#33455d var(--fill))}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:13px;height:13px;background:var(--cyan);margin-top:-4.5px;border-radius:50%;box-shadow:0 0 0 2px #162a39}
+input[type=range]::-moz-range-track{height:4px;background:#33455d}
+input[type=range]::-moz-range-thumb{background:var(--cyan);border:0;border-radius:50%}
+input[type=range]::-moz-range-progress{background:var(--cyan)}
+#swatches{gap:8px;margin-top:9px}
+#swatches button,.custom{width:20px;height:20px;padding:0;border:0;border-radius:5px}
+#swatches button[aria-pressed=true]{outline:1.5px solid var(--cyan);outline-offset:2px}
+.custom{display:grid;place-items:center;position:relative;border:1px dashed #7790ae}
+.custom svg{width:14px;height:14px;pointer-events:none}
+#color{opacity:0;position:absolute;inset:0;width:100%;height:100%;padding:0;border:0}
+.effects{display:grid;gap:10px}
+.effects label{display:flex;align-items:center;gap:4px;cursor:pointer}
+.effects small{font:11px var(--mono);color:var(--faint);margin-right:7px}
+input[type=checkbox]{appearance:none;margin:0 0 0 auto;border:0;width:31px;height:17px;background:#3a4a63;border-radius:10px;padding:3px}
+input[type=checkbox]:before{content:"";display:block;width:11px;height:11px;border-radius:50%;background:#dce6f9}
+input[type=checkbox]:checked{background:var(--cyan)}
+input[type=checkbox]:checked:before{margin-left:auto;background:#0e2530}
+.outbar{gap:10px;padding-inline:19px}
+.outbar button{flex:1}
+#locked{color:#b3c1d5;background:transparent;border-color:#344158}
+#locked svg{width:16px;color:var(--gold)}
+.library{padding:12px 18px 15px}
+.libHead{margin-bottom:12px}
+.categories{gap:4px}
+.categories button{font:600 13px var(--mono);padding:0 13px;height:28px}
+.categories button[aria-pressed=true]{background:#1c3844;color:var(--cyan);border:1px solid #28545e}
+#count{border-left:1px solid #34445a;padding-left:11px}
+#glyphs{display:grid;grid-template-columns:repeat(26,minmax(0,1fr));gap:6px}
+#glyphs button{padding:0;height:clamp(39px,3.35vw,52px);background:#0e1726;border:1px solid #293750;color:#d1dfef;border-radius:6px;position:relative}
+#glyphs button:hover{background:#21354a}
+#glyphs button[aria-pressed=true]{background:#173d49;border-color:var(--cyan);box-shadow:inset 0 0 0 1px #59e6de26}
+#glyphs button.edited:before{content:"";width:4px;height:4px;border-radius:50%;background:var(--gold);position:absolute;top:3px;right:3px}
+#glyphs canvas{max-width:86%;max-height:86%;pointer-events:none}
+footer{padding:9px 2px 8px;font-size:12px;color:#91a4c1}
+footer .icon{width:14px;height:14px}
+footer .row{gap:6px}
+.dot{width:3px;height:3px;background:#54657d;margin:0 4px;border-radius:50%}
+[hidden]{display:none!important}
+dialog{background:var(--panel);color:inherit;border:1px solid #3e526e;border-radius:14px;padding:20px 24px 24px;width:min(490px,94%);box-shadow:0 24px 100px #020815a0}
+dialog::backdrop{background:#040916a6;backdrop-filter:blur(3px)}
+dialog h2{font-size:19px}dialog h3{margin-top:20px}
+dialog p{font-size:14px;line-height:1.6;color:#c1cde0;margin-top:14px}
+dialog strong{color:var(--ivory)}
+.buy{margin-top:19px;text-decoration:none}
+#large{width:min(1400px,96%);padding:14px}
+#lightbox{height:65vh;margin-top:10px;border-radius:8px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#21334b;color:#effaff;border:1px solid #41607c;font-size:13px;padding:9px 18px;border-radius:8px;box-shadow:0 5px 30px #0008;z-index:5;max-width:92vw}
+@media(min-width:981px){.preview:has(.multi) #viewport{min-height:clamp(164px,calc(100vh - 533px),327px)}}
+@media(min-height:850px){.settings{padding-block:21px}.bar{min-height:58px}.tabs{height:57px}.library{padding:18px 20px 21px}.libHead{margin-bottom:15px}}
+@media(max-width:1120px){.wrap{width:96%}.desk{grid-template-columns:minmax(338px,35%) minmax(0,1fr);gap:14px}.params{gap:18px}.minor{display:none}.strip,.outbar{padding-inline:12px}.outbar button{padding:0 9px}.settings{padding-inline:14px}.font-select{width:220px}.brand{gap:10px}h1{font-size:19px}#glyphs{gap:4px}#swatches{gap:7px}.tools{width:52px}}
+@media(max-width:980px){.params{grid-template-columns:1fr 1fr;gap:12px 30px}.effects{display:flex;justify-content:space-between;gap:8px}.effects small{display:none}.effects label{gap:5px}#swatches{justify-content:flex-start}.outbar button{font-size:13px;gap:5px}.outbar{gap:6px}.outbar .icon{width:15px}.bar{padding:0 10px}.tabs{gap:2px}#glyphs{grid-template-columns:repeat(13,1fr)}.font-select{width:203px}header>.wrap{gap:8px}.quiet{font-size:12px}.settings{padding:12px}.desk{grid-template-columns:320px minmax(0,1fr)}.strip{padding-inline:8px}.strip .quiet{gap:3px}.square{width:28px}.tools{width:47px}.sceneSelect select{font-size:12px}.categories button{padding:0 8px}}
+@media(max-width:810px){header>.wrap{height:auto;flex-wrap:wrap;padding:12px 0}.font-select{order:3;width:100%}.desk{grid-template-columns:1fr}.wrap{width:94%}.bench{min-height:333px}.tools{width:56px}.desk{margin-block:12px}.strip{min-height:54px;padding:10px 14px}.minor{display:inline}#viewport{min-height:clamp(160px,32vw,230px)}.outbar{min-height:55px}.library{padding:13px}.strip .quiet{gap:6px;padding-inline:8px}.effects{justify-content:flex-start;gap:20px}.matHead{top:10px}.message{gap:9px}.params{margin-top:13px}.libHead{flex-wrap:wrap}}
+@media(max-width:590px){.brand>svg{width:32px;height:32px}h1{font-size:16px}.studio{font-size:9px;letter-spacing:1.3px}.brand{gap:7px}.pill{font-size:11px;height:29px;padding:0 9px}nav.row{gap:1px}#help{width:26px}.libHead{gap:9px}.categories{width:100%;justify-content:flex-start;flex-wrap:wrap}.categories button{padding:0 10px}#glyphs{grid-template-columns:repeat(7,1fr);gap:6px}.effects{justify-content:space-between;gap:5px}.params{gap:12px 18px}.bar{min-height:45px}.tabs{height:44px}.tabs button{font-size:13px;padding:0 3px;gap:5px}.sceneSelect{width:35px}.sceneSelect select{color:transparent;padding:0}.sceneSelect option{color:white}.sceneSelect svg:last-child{display:none}.outbar button{font-size:12px;padding:0 5px}.outbar button svg{display:none}.strip .minor{display:none}footer.row{flex-direction:column;gap:6px}.quiet{padding:0 3px}.tools{width:47px}.strip{padding-inline:9px}.bench{min-height:276px}.params{font-size:12px}#swatches{gap:6px}#swatches button,.custom{height:18px;width:18px}.effects input{width:26px;height:16px}.effects input:before{height:10px;width:10px}.settings{padding:12px 10px}.library{padding-inline:11px}}
+@media(max-width:390px){.strip .quiet svg,.brand svg{display:none}.params{gap:10px}.effects{display:grid;grid-template-columns:1fr}.effects label{gap:3px}.outbar{padding-inline:6px;gap:4px}.outbar button{font-size:11px}.square{width:26px}.strip .quiet{padding-inline:5px}.categories button{padding-inline:7px}}
+</style>
+</head>
+<body>
+<header><div class="wrap row">
+  <div class="brand row">
+    <svg width="40" height="40" viewBox="0 0 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges">
+      <path fill="#53dfdf" d="M1 17V7H3V5H5V3H7V1H13V3H15V5H17V7H19V17H15V13H5V17Z"/>
+      <path fill="#0e1726" d="M7 9V7H9V5H11V7H13V9Z"/>
+      <path fill="#15838e" d="M1 17H5V19H1ZM5 13H15V15H5ZM15 17H19V19H15Z"/>
+      <path fill="#ffca73" d="M16 0H18V2H20V4H18V6H16V4H14V2H16Z"/>
+    </svg>
+    <div><h1>Pixel Font Atlas Maker</h1><div class="studio">RELAYCRAFT STUDIO</div></div>
+  </div>
+  <label class="font-select row"><b>Aa</b><select id="face" aria-label="Font style"></select><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></label>
+  <nav class="row">
+    
+    <button class="iconBtn" id="help" title="How to use" aria-label="How to use"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 2.8c-1 .4-1 1-1 2M12 17v.2"/></svg></button>
+    <a class="pill" id="upgrade" target="_blank" rel="noopener noreferrer" href="https://relaycraftstudio.gumroad.com/l/pixel-font-atlas-maker/ICEBREAK40?utm_source=github_pages&amp;utm_medium=webapp&amp;utm_campaign=icebreak_7d">Full · 40% OFF ↗</a>
+  </nav>
+</div></header>
+<main class="wrap">
+ <div class="desk">
+  <section class="panel work">
+   <div class="bar row">
+    <div class="row heading"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM9 3v18m6-18v18M3 9h18M3 15h18"/></svg><h2>Glyph editor</h2></div>
+    <div class="row tight">
+     <button class="iconBtn" id="undo" title="Undo (Ctrl + Z)" aria-label="Undo" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11h11a6 6 0 0 1 0 12h-3M3 11l5-5M3 11l5 5"/></svg></button>
+     <button class="iconBtn" id="redo" title="Redo (Ctrl + Y)" aria-label="Redo" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11H10a6 6 0 0 0 0 12h3M21 11l-5-5m5 5-5 5"/></svg></button>
+     <span class="rule"></span>
+     <button class="iconBtn" id="restore" title="Restore original glyph" aria-label="Restore original glyph"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v6h6m-6 0a8 8 0 1 1 2 8"/></svg></button>
+    </div>
+   </div>
+   <div class="bench">
+    <div class="tools" role="group" aria-label="Glyph tools">
+     <button class="iconBtn" id="pen" aria-pressed="true" aria-label="Draw" title="Draw (P)"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 15 16 3a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1zM14 5l5 5M4 15l5 5"/></svg></button>
+     <button class="iconBtn" id="eraser" aria-pressed="false" aria-label="Erase" title="Erase (E)"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 13 13 3a2 2 0 0 1 3 0l5 5a2 2 0 0 1 0 3L11 21H8l-5-5a2 2 0 0 1 0-3zM7 9l8 8M10 21h11"/></svg></button>
+     <div class="separator"></div>
+     <button class="iconBtn" id="flipX" aria-label="Flip horizontally" title="Flip horizontally"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v4m0 4v4m0 4v4M8 5v14H2zM16 5v14h6z"/></svg></button>
+     <button class="iconBtn" id="flipY" aria-label="Flip vertically" title="Flip vertically"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h4m4 0h4m4 0h4M5 8h14V2zM5 16h14v6z"/></svg></button>
+     <div class="separator"></div>
+     <button class="iconBtn" id="clear" title="Clear glyph" aria-label="Clear glyph"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></button>
+    </div>
+    <div class="mat" id="mat">
+      <div class="row matHead"><span><strong id="glyphName"></strong> <span id="code"></span></span><span id="dimensions"></span></div>
+      <div id="area"><canvas id="grid" tabindex="0" aria-label="Edit pixels. Move with arrows and press Space to toggle."></canvas></div>
+    </div>
+   </div>
+   <div class="row strip">
+    <div class="row tight" role="group" aria-label="Shift glyph"><span class="minor">Shift</span>
+     <button class="square" data-move="-1,0" title="Shift left" aria-label="Shift left"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4l6-6m-6 6 6 6"/></svg></button>
+     <button class="square" data-move="0,-1" title="Shift up" aria-label="Shift up"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4L6 10m6-6 6 6"/></svg></button>
+     <button class="square" data-move="0,1" title="Shift down" aria-label="Shift down"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16l-6-6m6 6 6-6"/></svg></button>
+     <button class="square" data-move="1,0" title="Shift right" aria-label="Shift right"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16l-6-6m6 6-6 6"/></svg></button>
+    </div>
+    <div class="row tight">
+     <button class="quiet" id="copy" title="Copy glyph"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg>Copy</button>
+     <button class="quiet" id="paste" title="Paste glyph" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5H5v16h14V5h-4M9 3h6v4H9zM9 12h6m-6 4h4"/></svg>Paste</button>
+    </div>
+   </div>
+  </section>
+  <section class="panel preview">
+   <div class="row bar">
+    <div class="row tabs" role="group" aria-label="Preview mode">
+     <button aria-pressed="true" id="live"><i class="led"></i>Live preview</button>
+     <button aria-pressed="false" id="atlasView"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Atlas</button>
+    </div>
+    <div class="row tight">
+     <label class="sceneSelect row"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM2 17l6-6 5 5 3-3 6 6M16 8a1.3 1.3 0 1 1-2.6 0A1.3 1.3 0 0 1 16 8"/></svg><select id="scene" aria-label="Preview background">
+      <option>Moonlit peaks</option><option>Sunset ridge</option><option>Transparent</option><option>Solid ink</option>
+     </select><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></label>
+     <button class="iconBtn" id="expand" title="Enlarge preview" aria-label="Enlarge preview"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M8 21H3v-5m13 5h5v-5"/></svg></button>
+    </div>
+   </div>
+   <div id="viewport">
+     <canvas id="sceneArt" aria-hidden="true"></canvas>
+     <canvas id="preview" aria-label="Banner preview"></canvas>
+     <span id="empty" hidden></span>
+   </div>
+   <div class="settings">
+    <label class="message row"><span aria-hidden="true">T<span>t</span></span><textarea aria-label="Preview text" id="text" spellcheck="false" rows="1" maxlength="300" placeholder="Type a game title or a line of dialogue"></textarea><span id="counter"></span></label>
+    <div class="params">
+     <div class="tune"><label for="scale">Scale</label><output id="scaleOut" for="scale"></output><input type="range" min="1" max="6" id="scale" value="5"></div>
+     <div class="tune"><label for="spacing">Spacing</label><output id="spaceOut" for="spacing"></output><input type="range" min="0" max="6" id="spacing" value="1"></div>
+     <div class="colorBox"><div class="row"><label for="color">Ink color</label><output id="hex" for="color"></output></div><div id="swatches" class="row"><label class="custom" title="Custom color"><input type="color" id="color" aria-label="Custom color" value="#fff1cd"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></label></div></div>
+     <div class="effects">
+      <label>Shadow<input type="checkbox" id="shadow" role="switch" checked></label>
+      <label>Outline <small>1px</small><input type="checkbox" id="outline" role="switch"></label>
+     </div>
+    </div>
+   </div>
+   <div class="outbar row">
+    <button id="banner" class="primary"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 16v5h16v-5M12 3v12l-5-5m5 5 5-5"/></svg>Banner PNG</button>
+    <button id="atlas"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Atlas PNG</button>
+    <button id="locked"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>Engine files</button>
+   </div>
+  </section>
+ </div>
+ <section class="panel library">
+  <div class="row libHead">
+   <div class="row heading"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 19 8 4l6 15M4 14h8M16 11c6-2 6 0 6 8m0-5c-8 0-8 7-1 5"/></svg><h2>Characters</h2><span id="count"></span></div>
+   <div class="row categories" id="categories" role="group" aria-label="Character group"></div>
+  </div>
+  <div id="glyphs" role="group" aria-label="Select a character"></div>
+ </section>
+ <footer class="row"><span id="tip">Click or drag to draw. Right-click to erase.</span><span class="row"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v7q0 6 8 10 8-4 8-10V5zM8 12l3 3 5-6"/></svg>Local only<span class="dot"></span>Free Edition</span></footer>
+</main>
+<div role="status" id="toast" hidden></div>
+<dialog id="guide">
+ <div class="row"><h2>From a letter to a game title</h2><button class="iconBtn close" aria-label="Close"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button></div>
+ <p>Choose a character below the editor. Drag to fill cells, click a lit cell to erase it, or use the eraser. Right-drag always erases. Shift moves the design one cell and clips the edge. Undo brings it back.</p>
+ <p>Type into the preview. Use Enter for a new line. Missing characters appear as question marks. The background is for preview only. Scale changes the banner size. Spacing and effects also apply to the native-size atlas.</p>
+ <p>Use P for pencil and E for eraser. Focus the grid, move with the arrow keys and press Space to toggle a cell. Ctrl or Cmd + Z undoes the last glyph edit. Click a letter in the atlas to edit it.</p>
+ <p>The free editor saves transparent images. Changes to the editable font last for this session.</p>
+ <h3>Honest scope &amp; privacy</h3>
+ <p>Fonts are fixed-grid bitmaps. The editor works locally with deterministic canvas drawing, no cloud uploads and no generative AI at runtime. AI assisted with code and copy. Save your work before closing this tab or reloading.</p>
+</dialog>
+<dialog id="large"><div class="row"><h2 id="largeTitle"></h2><button class="iconBtn close" aria-label="Close"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button></div><div id="lightbox"></div></dialog>
+<dialog id="offer">
+ <div class="row"><h2>Take your font into a game</h2><button class="iconBtn close" aria-label="Close"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button></div>
+ <p>Try before you buy. Both PNG downloads are free and watermark-free. Save them before closing this tab.</p>
+ <p><strong>Standard · $7</strong> adds adjustable letter pairs, more type styles, editable projects, engine metrics and six font packs for one creator.</p>
+ <p><strong>Commercial Studio · $19</strong> includes the full editor, twelve packs with outlined variants and a license for team and client work.</p>
+ <p>Winter Sale 2026 ends Jan 5, 2027. Use <strong>ICEBREAK40</strong> for 40% off. Standard is $4.20 and Studio is $11.40.</p>
+ <a class="buy" target="_blank" rel="noopener noreferrer" href="https://relaycraftstudio.gumroad.com/l/pixel-font-atlas-maker/ICEBREAK40?utm_source=github_pages&amp;utm_medium=webapp&amp;utm_campaign=icebreak_7d">See the Full Edition ↗</a>
+</dialog>
+
+<script>
+"use strict";
+const faces=[{"name":"Mini 5x7 RPG","width":5,"height":7,"glyphs":{" ":["00000","00000","00000","00000","00000","00000","00000"],"!":["00100","00100","00100","00100","00100","00000","00100"],"\"":["01010","01010","01010","00000","00000","00000","00000"],"#":["01010","01010","11111","01010","11111","01010","01010"],"$":["00100","01111","10100","01110","00101","11110","00100"],"%":["11001","11001","00010","00100","01000","10011","10011"],"&":["01100","10010","10100","01100","10101","10010","01101"],"'":["00100","00100","01000","00000","00000","00000","00000"],"(":["00010","00100","01000","01000","01000","00100","00010"],")":["01000","00100","00010","00010","00010","00100","01000"],"*":["00000","00100","10101","01110","10101","00100","00000"],"+":["00000","00100","00100","11111","00100","00100","00000"],",":["00000","00000","00000","00000","00100","00100","01000"],"-":["00000","00000","00000","11111","00000","00000","00000"],".":["00000","00000","00000","00000","00000","01100","01100"],"/":["00001","00001","00010","00100","01000","10000","10000"],"0":["01110","10001","10011","10101","11001","10001","01110"],"1":["00100","01100","00100","00100","00100","00100","01110"],"2":["01110","10001","00001","00010","00100","01000","11111"],"3":["11110","00001","00001","01110","00001","00001","11110"],"4":["00010","00110","01010","10010","11111","00010","00010"],"5":["11111","10000","10000","11110","00001","00001","11110"],"6":["00110","01000","10000","11110","10001","10001","01110"],"7":["11111","00001","00010","00100","01000","01000","01000"],"8":["01110","10001","10001","01110","10001","10001","01110"],"9":["01110","10001","10001","01111","00001","00010","01100"],":":["00000","01100","01100","00000","01100","01100","00000"],";":["00000","01100","01100","00000","00100","00100","01000"],"\u003c":["00010","00100","01000","10000","01000","00100","00010"],"=":["00000","00000","11111","00000","11111","00000","00000"],">":["01000","00100","00010","00001","00010","00100","01000"],"?":["01110","10001","00001","00010","00100","00000","00100"],"@":["01110","10001","10111","10101","10110","10000","01111"],"A":["01110","10001","10001","10001","11111","10001","10001"],"B":["11110","10001","10001","11110","10001","10001","11110"],"C":["01111","10000","10000","10000","10000","10000","01111"],"D":["11100","10010","10001","10001","10001","10010","11100"],"E":["11111","10000","10000","11110","10000","10000","11111"],"F":["11111","10000","10000","11110","10000","10000","10000"],"G":["01111","10000","10000","10111","10001","10001","01110"],"H":["10001","10001","10001","11111","10001","10001","10001"],"I":["01110","00100","00100","00100","00100","00100","01110"],"J":["00111","00010","00010","00010","00010","10010","01100"],"K":["10001","10010","10100","11000","10100","10010","10001"],"L":["10000","10000","10000","10000","10000","10000","11111"],"M":["10001","11011","10101","10101","10001","10001","10001"],"N":["10001","10001","11001","10101","10011","10001","10001"],"O":["01110","10001","10001","10001","10001","10001","01110"],"P":["11110","10001","10001","11110","10000","10000","10000"],"Q":["01110","10001","10001","10001","10101","10010","01101"],"R":["11110","10001","10001","11110","10100","10010","10001"],"S":["01111","10000","10000","01110","00001","00001","11110"],"T":["11111","00100","00100","00100","00100","00100","00100"],"U":["10001","10001","10001","10001","10001","10001","01110"],"V":["10001","10001","10001","10001","10001","01010","00100"],"W":["10001","10001","10001","10101","10101","11011","10001"],"X":["10001","10001","01010","00100","01010","10001","10001"],"Y":["10001","10001","01010","00100","00100","00100","00100"],"Z":["11111","00001","00010","00100","01000","10000","11111"],"[":["01110","01000","01000","01000","01000","01000","01110"],"\\":["10000","10000","01000","00100","00010","00001","00001"],"]":["01110","00010","00010","00010","00010","00010","01110"],"^":["00100","01010","10001","00000","00000","00000","00000"],"_":["00000","00000","00000","00000","00000","00000","11111"],"`":["01000","00100","00010","00000","00000","00000","00000"],"a":["00000","00000","01110","00001","01111","10001","01111"],"b":["10000","10000","10110","11001","10001","10001","11110"],"c":["00000","00000","01111","10000","10000","10000","01111"],"d":["00001","00001","01101","10011","10001","10001","01111"],"e":["00000","00000","01110","10001","11111","10000","01111"],"f":["00110","01001","01000","11110","01000","01000","01000"],"g":["00000","01111","10001","10001","01111","00001","01110"],"h":["10000","10000","10110","11001","10001","10001","10001"],"i":["00100","00000","01100","00100","00100","00100","01110"],"j":["00010","00000","00110","00010","00010","00010","01100"],"k":["10000","10000","10010","10100","11000","10100","10010"],"l":["01100","00100","00100","00100","00100","00100","01110"],"m":["00000","00000","11010","10101","10101","10101","10101"],"n":["00000","00000","10110","11001","10001","10001","10001"],"o":["00000","00000","01110","10001","10001","10001","01110"],"p":["00000","11110","10001","10001","11110","10000","10000"],"q":["00000","01111","10001","10001","01111","00001","00001"],"r":["00000","00000","10110","11001","10000","10000","10000"],"s":["00000","00000","01111","10000","01110","00001","11110"],"t":["01000","01000","11110","01000","01000","01001","00110"],"u":["00000","00000","10001","10001","10001","10011","01101"],"v":["00000","00000","10001","10001","10001","01010","00100"],"w":["00000","00000","10001","10001","10101","10101","01010"],"x":["00000","00000","10001","01010","00100","01010","10001"],"y":["00000","10001","10001","10011","01101","00001","01110"],"z":["00000","00000","11111","00010","00100","01000","11111"],"{":["00010","00100","00100","01000","00100","00100","00010"],"|":["00100","00100","00100","00100","00100","00100","00100"],"}":["01000","00100","00100","00010","00100","00100","01000"],"~":["00000","00000","01000","10101","00010","00000","00000"]}},{"name":"Chunky 8x8 Arcade","width":8,"height":8,"glyphs":{" ":["00000000","00000000","00000000","00000000","00000000","00000000","00000000","00000000"],"!":["00111000","00111000","00111000","00110000","00110000","00000000","00110000","00000000"],"\"":["01101100","01101100","01001000","00000000","00000000","00000000","00000000","00000000"],"#":["00110110","00110110","11111110","01101100","11111110","01101100","11011000","00000000"],"$":["00010000","01111100","11000000","01111100","00000110","01111100","00010000","00000000"],"%":["01100010","10100110","01100100","00011000","00110000","01001100","10001010","00001100"],"&":["01110000","10010000","10110000","01100000","11011010","11001100","01110110","00000000"],"'":["00110000","00110000","01100000","00000000","00000000","00000000","00000000","00000000"],"(":["00011000","00110000","01100000","01100000","01100000","01100000","00110000","00011000"],")":["01100000","00110000","00011000","00011000","00011000","00011000","00110000","01100000"],"*":["00000000","00010000","01101100","00111000","11111110","00111000","01101100","00000000"],"+":["00000000","00011000","00011000","01111110","01111110","00011000","00011000","00000000"],",":["00000000","00000000","00000000","00000000","00000000","00111000","00011000","00110000"],"-":["00000000","00000000","00000000","01111110","01111110","00000000","00000000","00000000"],".":["00000000","00000000","00000000","00000000","00000000","00111000","00111000","00000000"],"/":["00000010","00000110","00001100","00011000","00110000","01100000","11000000","10000000"],"0":["01111100","11000110","11001110","11011110","11110110","11100110","11000110","01111100"],"1":["00011000","00111000","01111000","00011000","00011000","00011000","00011000","01111110"],"2":["01111100","11000110","00000110","00001100","00111000","01110000","11000000","11111110"],"3":["11111100","00000110","00000110","00011100","00000110","00000110","11000110","01111100"],"4":["00001100","00011100","00111100","01101100","11001100","11111110","00001100","00001100"],"5":["11111110","11000000","11000000","11111100","00000110","00000110","11000110","01111100"],"6":["00111100","01100000","11000000","11111100","11000110","11000110","11000110","01111100"],"7":["11111110","11000110","00000110","00001100","00011000","00110000","00110000","00110000"],"8":["01111100","11000110","11000110","01111100","11000110","11000110","11000110","01111100"],"9":["01111100","11000110","11000110","11000110","01111110","00000110","00001100","01111000"],":":["00000000","00111000","00111000","00000000","00000000","00111000","00111000","00000000"],";":["00000000","00111000","00111000","00000000","00000000","00111000","00011000","00110000"],"\u003c":["00000110","00001100","00011000","00110000","01100000","00110000","00011000","00001100"],"=":["00000000","00000000","01111110","01111110","00000000","01111110","01111110","00000000"],">":["11000000","01100000","00110000","00011000","00001100","00011000","00110000","01100000"],"?":["01111100","11000110","00000110","00001100","00011000","00000000","00011000","00000000"],"@":["01111100","10000010","10111010","10101010","10101110","10000000","11000010","01111100"],"A":["00111000","01101100","11000110","11000110","11111110","11000110","11000110","11000110"],"B":["11111100","11000110","11000110","11111100","11000110","11000110","11000110","11111100"],"C":["01111110","11000110","11000000","11000000","11000000","11000000","11000110","01111110"],"D":["11111000","11001100","11000110","11000110","11000110","11000110","11001100","11111000"],"E":["11111110","11000000","11000000","11111100","11000000","11000000","11000000","11111110"],"F":["11111110","11000000","11000000","11111100","11000000","11000000","11000000","11000000"],"G":["01111100","11000110","11000000","11000000","11011110","11000110","11000110","01111100"],"H":["11000110","11000110","11000110","11111110","11000110","11000110","11000110","11000110"],"I":["01111110","00011000","00011000","00011000","00011000","00011000","00011000","01111110"],"J":["00111110","00001100","00001100","00001100","00001100","11001100","11001100","01111000"],"K":["11000110","11001100","11011000","11110000","11110000","11011000","11001100","11000110"],"L":["11000000","11000000","11000000","11000000","11000000","11000000","11000000","11111110"],"M":["11000110","11101110","11111110","11111110","11010110","11000110","11000110","11000110"],"N":["11000110","11100110","11110110","11111110","11011110","11001110","11000110","11000110"],"O":["01111100","11000110","11000110","11000110","11000110","11000110","11000110","01111100"],"P":["11111100","11000110","11000110","11000110","11111100","11000000","11000000","11000000"],"Q":["01111100","11000110","11000110","11000110","11000110","11011010","11001100","01110110"],"R":["11111100","11000110","11000110","11111100","11011000","11001100","11000110","11000110"],"S":["01111110","11000110","11000000","01111100","00000110","00000110","11000110","01111100"],"T":["11111111","11011011","00011000","00011000","00011000","00011000","00011000","00011000"],"U":["11000110","11000110","11000110","11000110","11000110","11000110","11000110","01111100"],"V":["11000110","11000110","11000110","11000110","11000110","11000110","01101100","00111000"],"W":["11000110","11000110","11000110","11010110","11111110","11111110","11101110","11000110"],"X":["11000110","11000110","01101100","00111000","00111000","01101100","11000110","11000110"],"Y":["11000110","11000110","01101100","00111000","00011000","00011000","00011000","00011000"],"Z":["11111110","00000110","00001100","00011000","00110000","01100000","11000000","11111110"],"[":["01111000","01100000","01100000","01100000","01100000","01100000","01100000","01111000"],"\\":["10000000","11000000","01100000","00110000","00011000","00001100","00000110","00000010"],"]":["01111000","00011000","00011000","00011000","00011000","00011000","00011000","01111000"],"^":["00010000","00111000","01101100","11000110","00000000","00000000","00000000","00000000"],"_":["00000000","00000000","00000000","00000000","00000000","00000000","00000000","11111110"],"`":["01100000","00110000","00011000","00000000","00000000","00000000","00000000","00000000"],"a":["00000000","00000000","01111100","00000110","01111110","11000110","11000110","01111110"],"b":["11000000","11000000","11011100","11000110","11000110","11000110","11000110","11111100"],"c":["00000000","00000000","01111110","11000000","11000000","11000000","11000000","01111110"],"d":["00000110","00000110","01110110","11001110","11000110","11000110","11000110","01111110"],"e":["00000000","00000000","01111100","11000110","11111110","11000000","11000000","01111110"],"f":["00011100","00110110","00110000","01111100","00110000","00110000","00110000","00110000"],"g":["00000000","00000000","01111110","11000110","11000110","01111110","00000110","01111100"],"h":["11000000","11000000","11011100","11000110","11000110","11000110","11000110","11000110"],"i":["00011000","00000000","00111000","00011000","00011000","00011000","00011000","00111100"],"j":["00001100","00000000","00011100","00001100","00001100","00001100","11001100","01111000"],"k":["11000000","11000000","11001100","11011000","11110000","11011000","11001100","11000110"],"l":["00111000","00011000","00011000","00011000","00011000","00011000","00011000","00111100"],"m":["00000000","00000000","11101100","11101110","11111110","11010110","11000110","11000110"],"n":["00000000","00000000","11011100","11000110","11000110","11000110","11000110","11000110"],"o":["00000000","00000000","01111100","11000110","11000110","11000110","11000110","01111100"],"p":["00000000","00000000","11111100","11000110","11000110","11111100","11000000","11000000"],"q":["00000000","00000000","01111110","11000110","11000110","01111110","00000110","00000110"],"r":["00000000","00000000","11011100","11110110","11000000","11000000","11000000","11000000"],"s":["00000000","00000000","01111110","11000000","01111100","00000110","00000110","11111100"],"t":["00110000","00110000","01111100","00110000","00110000","00110000","00110110","00011100"],"u":["00000000","00000000","11000110","11000110","11000110","11000110","11001110","01110110"],"v":["00000000","00000000","11000110","11000110","11000110","11000110","01101100","00111000"],"w":["00000000","00000000","11000110","11000110","11010110","11111110","11111100","01101100"],"x":["00000000","00000000","11000110","01101100","00111000","00111000","01101100","11000110"],"y":["00000000","00000000","11000110","11000110","11001110","01110110","00000110","01111100"],"z":["00000000","00000000","11111110","00001100","00011000","00110000","01100000","11111110"],"{":["00001110","00011000","00011000","00110000","00110000","00011000","00011000","00001110"],"|":["00011000","00011000","00011000","00011000","00011000","00011000","00011000","00011000"],"}":["01110000","00011000","00011000","00001100","00001100","00011000","00011000","01110000"],"~":["00000000","00000000","01110010","11011110","10001100","00000000","00000000","00000000"]}}];
+// A small pixel landscape for judging contrast. It never enters the export canvas.
+function landscape(canvas,day){
+  const h=104,w=Math.max(190,Math.round(h*canvas.clientWidth/Math.max(1,canvas.clientHeight)));
+  canvas.width=w;canvas.height=h;
+  const ctx=canvas.getContext("2d");
+  let seed=day?9301:917;
+  function dice(n){seed=seed*16807%2147483647;return Math.floor(seed*n/2147483647)}
+  function bar(c,x,y,a=1,b=1){
+    ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(a),Math.round(b));
+  }
+  const sky=day?["#482855","#633255","#7f395c","#a04258","#be5258","#d55f57","#ec7357","#fe915a","#ffad62","#ffd77e"]:
+    ["#111839","#171f4a","#202758","#273169","#343c7b","#47468c","#65599a","#906ca8","#d58ba6","#f9b894"];
+  const bands=[0,8,16,24,33,43,53,62,69,74];
+  bands.forEach((y,i)=>{
+    bar(sky[i],0,y,w,h-y);
+    for(let j=0;j<w/6;j++)bar(sky[i],dice(w),y-dice(3),dice(13)+2,2);
+  });
+  for(let i=0;i<w*.41;i++){
+    let x=dice(w),y=dice(60),bright=dice(6);
+    bar(bright===1?"#fff0cd":day?"#f9a174":"#8086be",x,y);
+    if(bright===1&&i%4===0){
+      bar("#fff2bb",x-1,y,3);bar("#ffefbb",x,y-1,1,3);
+    }
+  }
+  const sunX=day?Math.round(w*.18):w-35,sunY=day?47:18,r=day?20:10;
+  for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){
+    if(i*i+j*j<=r*r && (day||(i-5)**2+(j+4)**2>85)){
+      bar(day?j>8?"#ffb858":"#ffe699":j>4?"#ffc881":"#fff1bc",sunX+i,sunY+j);
+    }
+  }
+  if(!day){
+    for(let i=0;i<16;i++)bar(["#c6feff","#8bcced","#4d82b7","#344670"][i>>2],Math.round(w*.24)+i,18-(i>>1),2);
+  }
+  for(let i=0;i<24;i++){
+    const x=dice(w),y=dice(30)+37;
+    for(let j=0;j<4;j++)bar(day?"#ffac75a0":"#9980c799",x+dice(16),y+dice(4),4+dice(21));
+  }
+  function ridge(level,amp,phase,body,light,snow){
+    let prev=0,noise=0;
+    for(let x=0;x<w;x++){
+      const u=x/w, edge=Math.pow(Math.abs(2*u-1),1.6);
+      const wave=Math.abs(Math.sin(x*.050+phase))*.7+Math.abs(Math.sin(x*.133+phase))*.30;
+      noise=noise*.76+dice(3)-1;
+      const top=Math.round(level-amp*(.23+.77*edge)*wave-edge*10+noise);
+      bar(body,x,top,1,85-top);
+      const depth=Math.max(0,level-top-4);
+      if(x%3===0||Math.abs(top-prev)>1)prev=top;
+      if(top<=prev && depth>3){
+        const len=depth*(.28+dice(6)*.04);
+        bar(light,x,top,1,len);
+        if(depth>13&&snow)bar(snow,x,top,1,Math.min(len,(depth-11)*.47));
+      }
+    }
+  }
+  ridge(75,33,1.3,day?"#a04b53":"#514e91",day?"#d97855":"#8277bc",day?"#fda25e":"#d3b5d9");
+  ridge(81,29,2.9,day?"#73344c":"#2e3a71",day?"#ac4e50":"#45538e");
+  const shore=day?"#412745":"#14264c",deep=day?"#221833":"#09152e";
+  bar(day?"#ef8056":"#7669ae",0,79,w,25);
+  for(let y=80;y<104;y++){
+    bar(day?y<86?"#c55854":"#833f55":y<85?"#425086":"#283f74",0,y,w);
+    for(let j=0;j<w/14;j++){
+      const x=dice(w),warm=Math.abs(x-w*.5)<(104-y)*1.6;
+      bar(warm?(day?"#ffad5c":"#9088cc"):shore,x,y,dice(10)+1);
+    }
+  }
+  function pine(x,base,size,c){
+    bar(c,x,base-size,1,size);
+    for(let j=2;j<size-2;j++){
+      let span=Math.floor((j*(.15+.07*((j%5)/5))+(j%4===0?1:0))*(j%6===1?.55:1));
+      bar(c,x-span,base-size+j,span*2+1);
+      if(j%4===0)bar(c,x-span-1,base-size+j+1,2*span+3);
+    }
+  }
+  for(let side of [1,-1]){
+    const at=x=>side===1?x:w-1-x;
+    for(let x=0;x<w*.44;x++){
+      const y=68+Math.round(x*15/(w*.44)+Math.sin(x*.1)*1.2);
+      bar(shore,at(x),y,1,84-y);
+      if(x%2===0)pine(at(x),y+1,dice(9)+3,shore);
+    }
+    for(let x=0;x<w*.39;x++){
+      const y=Math.round(79+15*x/(w*.39)+Math.sin(.15*x)*1.3);
+      bar(deep,at(x),y,1,Math.max(1,94-y));
+      if(x%4===1)pine(at(x),y+2,5+Math.floor((1-x/(w*.39))*(10+dice(22))),deep);
+    }
+    for(const [x,size] of [[3,44],[16,52],[30,35],[45,27],[57,19]]){
+      pine(at(x),88,size+dice(7),deep);
+    }
+    for(let x=0;x<w*.34;x++){
+      const y=Math.round(92+15*x/(w*.34)+Math.sin(.12*x)*2);
+      bar(deep,at(x),y,1,106-y);
+      if(dice(5)===0)bar(day?"#ffad56":"#60b7c9",at(x),y-dice(9),1,1);
+    }
+  }
+}
+
+const $=id=>document.getElementById(id);
+const create=tag=>document.createElement(tag);
+const cp=ch=>ch.codePointAt(0);
+const byCode=(a,b)=>cp(a)-cp(b);
+const isOn=id=>$(id).checked;
+const number=id=>Number($(id).value);
+const size=(canvas,w,h)=>{
+  canvas.width=w;canvas.height=h;
+  const ctx=canvas.getContext("2d");ctx.imageSmoothingEnabled=false;return ctx;
+};
+function paint(ctx,rows,x,y,color,b=0,s=0){
+  function layer(delta,pad,fill){
+    ctx.fillStyle=fill;
+    for(let j=0;j<rows.length;j++)for(let i=0;i<rows[j].length;i++){
+      if(rows[j][i]==="1")ctx.fillRect(x+i+b+delta-pad,y+j+b+delta-pad,1+2*pad,1+2*pad);
+    }
+  }
+  if(s)layer(1,b,"#354563");
+  if(b)layer(0,b,"#101624");
+  layer(0,0,color);
+}
+function makeAtlas(){
+  const {glyphs,width,height}=face;
+  const b=+isOn("outline"),s=+isOn("shadow");
+  const w=width+b*2+s,h=height+b*2+s,keys=Object.keys(glyphs).sort(byCode);
+  const image=create("canvas"),cells=new Map();
+  const ctx=size(image,16*(w+2),Math.ceil(keys.length/16)*(h+2));
+  keys.forEach((ch,i)=>{
+    const x=(i%16)*(w+2)+1,y=Math.floor(i/16)*(h+2)+1;
+    paint(ctx,glyphs[ch],x,y,$("color").value,b,s);
+    cells.set(ch,{x,y,id:cp(ch)});
+  });
+  return {image,cells,w,h,b,advance:w+number("spacing"),base:height+b};
+}
+// All text, including the pair sampler, is composed from the very same atlas.
+function compose(target,sheet,text,scale){
+  const {image,cells,w,h,advance}=sheet;
+  const rows=[],missing=new Set();
+  let widest=1;
+  for(const line of text.split("\n")){
+    const row=[];
+    let next=0,last="";
+    for(const char of line){
+      let key=char;
+      if(!cells.has(key)){missing.add(key);key="?";}
+      const cell=cells.get(key);
+      if(last)next+=pairShift(last+key);
+      if(cell)row.push({...cell,pos:next});
+      next+=advance;last=key;
+    }
+    const length=last?next-advance+w:0;
+    rows.push({row,length});
+    widest=Math.max(widest,length);
+  }
+  const W=widest*scale,H=(rows.length*(h+1)-1)*scale;
+  if(W>16384||H>16384||W*H>16777216){
+    size(target,1,1);return {error:"Shorten the text or reduce the scale."};
+  }
+  const ctx=size(target,W,H);
+  rows.forEach(({row,length},j)=>{
+    const left=Math.floor((widest-length)/2);
+    for(const g of row){
+      ctx.drawImage(image,g.x,g.y,w,h,(left+g.pos)*scale,j*(h+1)*scale,w*scale,h*scale);
+    }
+  });
+  return {missing:missing.size};
+}
+function fit(canvas,box,zoom=Infinity,padding=20){
+  const ratio=Math.min((box.clientWidth-padding)/canvas.width,(box.clientHeight-padding)/canvas.height,zoom);
+  const n=ratio>=1?Math.floor(ratio):Math.max(.01,ratio);
+  canvas.style.width=Math.round(canvas.width*n)+"px";
+  canvas.style.height=Math.round(canvas.height*n)+"px";
+}
+let showAtlas=false,backKey="",sheet;
+const banner=create("canvas");
+function refresh(){
+  sheet=makeAtlas();
+  const msg=$("text").value,scale=number("scale");
+  const {missing,error}=compose(banner,sheet,msg,scale);
+  const blank=!msg.trim()&&![...msg].some(c=>face.glyphs[c]?.some(r=>r.includes("1")));
+  $("banner").disabled=!!error||blank;
+  $("empty").textContent=error||(blank?"Type a line below to see it here.":"");
+  $("empty").hidden=showAtlas||(!error&&!blank);
+  $("text").classList.toggle("multi",msg.includes("\n"));
+  $("text").rows=msg.includes("\n")?2:1;
+  $("counter").textContent=[...msg].length+"/300";
+  $("scaleOut").textContent=scale+"×";
+  $("spaceOut").textContent=number("spacing")+" px";
+  $("hex").textContent=$("color").value.toUpperCase();
+  for(const btn of $("swatches").querySelectorAll("button"))pressed(btn,btn.dataset.color===$("color").value);
+  ["scale","spacing"].forEach(fillSlider);
+  const preview=$("preview"),source=showAtlas?sheet.image:banner;
+  size(preview,source.width,source.height).drawImage(source,0,0);
+  preview.classList.toggle("atlas",showAtlas);
+  preview.setAttribute("aria-label",showAtlas?"Atlas preview. Click a character to edit.":"Banner preview");
+  pressed($("live"),!showAtlas);pressed($("atlasView"),showAtlas);
+  $("tip").textContent=showAtlas?"Click a character in the atlas to edit it.":error||
+    (missing?"Missing characters use ? when available.":"Click or drag to draw. Right-click to erase.");
+  updateStage();
+}
+function updateStage(){
+  const scene=$("scene").selectedIndex,view=$("viewport"),art=$("sceneArt");
+  view.classList.toggle("checker",scene===2);
+  art.hidden=scene>1;
+  const key=[scene,view.clientWidth,view.clientHeight].join("/");
+  if(!art.hidden&&key!==backKey){landscape(art,scene===1);backKey=key;}
+  fit($("preview"),view,showAtlas?Infinity:2,showAtlas?14:26);
+}
+function enlarge(){
+  const zone=$("lightbox"),back=create("canvas"),front=create("canvas");
+  $("largeTitle").textContent=showAtlas?"Bitmap atlas":"Banner preview";
+  back.className="back";front.className="front";
+  zone.replaceChildren(back,front);
+  const scene=$("scene").selectedIndex;
+  zone.classList.toggle("checker",scene===2);
+  $("large").showModal();
+  if(scene<2)landscape(back,scene===1);
+  const image=$("preview");
+  size(front,image.width,image.height).drawImage(image,0,0);fit(front,zone);
+}
+function saveFile(blob,name){
+  const a=create("a");
+  a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+function savePNG(image,name){
+  image.toBlob(blob=>blob?saveFile(blob,name):say("Could not save this image. Try a smaller scale."),"image/png");
+}
+function fillSlider(id){
+  const el=$(id);
+  el.style.setProperty("--fill",100*(+el.value-el.min)/(el.max-el.min)+"%");
+}
+function pressed(el,active){el.setAttribute("aria-pressed",String(active));}
+
+const original=faces.map(f=>({...f.glyphs}));
+const historyByFace=new WeakMap();
+let face,letter="A",clipboard=null,draw=true,stroke=null,hover=null,cursor=[0,0],pad=14,step=1;
+let pairShift=()=>0;
+let toastTimer;
+function say(message){
+  clearTimeout(toastTimer);
+  $("toast").textContent=message;$("toast").hidden=false;
+  toastTimer=setTimeout(()=>$("toast").hidden=true,2300);
+}
+function label(c){return c===" "?"Space":c}
+function chooseFont(index){
+  if(stroke){commit(stroke.before);stroke=null;}
+  $("face").selectedIndex=index;
+  face=faces[index];
+  if(!historyByFace.has(face))historyByFace.set(face,{back:[],forward:[]});
+  if(!face.glyphs[letter])letter=face.glyphs.A?"A":Object.keys(face.glyphs).sort(byCode)[0];
+  $("count").textContent=Object.keys(face.glyphs).length+" glyphs";
+  choose(letter);
+  refresh();
+}
+function choose(c){
+  if(stroke){commit(stroke.before);stroke=null;}
+  letter=c;cursor=[0,0];hover=null;
+  $("glyphName").textContent=label(c);
+  $("code").textContent="U+"+cp(c).toString(16).toUpperCase().padStart(4,"0");
+  $("dimensions").textContent=face.width+" × "+face.height+" px";
+  library();drawGrid();updateTools();
+}
+function library(){
+  const groups=[["A–Z",[]],["a–z",[]],["0–9",[]],["Symbols",[]],["More",[]]];
+  for(const ch of Object.keys(face.glyphs).sort(byCode)){
+    const i=/[A-Z]/.test(ch)?0:/[a-z]/.test(ch)?1:/[0-9]/.test(ch)?2:cp(ch)<127?3:4;
+    groups[i][1].push(ch);
+  }
+  $("categories").replaceChildren();
+  for(const [name,chars] of groups){
+    if(!chars.length)continue;
+    const btn=create("button");
+    btn.textContent=name;btn.onclick=e=>{choose(chars[0]);if(!e.detail)$("categories").querySelector('[aria-pressed=true]').focus()};pressed(btn,chars.includes(letter));
+    $("categories").append(btn);
+    if(!chars.includes(letter))continue;
+    $("glyphs").replaceChildren();
+    for(const ch of chars){
+      const key=create("button");
+      key.type="button";key.title=label(ch);key.setAttribute("aria-label",label(ch));
+      pressed(key,ch===letter);
+      key.onclick=e=>{choose(ch);if(!e.detail)$("glyphs").querySelector('[aria-pressed=true]').focus()};
+      $("glyphs").append(key);miniature(key,ch);
+    }
+  }
+}
+function miniature(key,ch){
+  const c=create("canvas"),{width:w,height:h,glyphs}=face;
+  const ctx=size(c,w,h),n=Math.max(1,Math.min(3,Math.floor(23/Math.max(w,h))));
+  paint(ctx,glyphs[ch],0,0,ch===letter?"#59e6de":"#c6d4e9");
+  c.style.width=w*n+"px";c.style.height=h*n+"px";
+  if(!glyphs[ch].some(r=>r.includes("1"))){key.textContent=ch===" "?"␣":"·";}
+  else key.replaceChildren(c);
+  key.classList.toggle("edited",glyphs[ch].join("")!==original[$("face").selectedIndex][ch].join(""));
+}
+function drawGrid(){
+  const grid=$("grid"),area=$("area"),{width:w,height:h}=face;
+  step=Math.max(2,Math.floor(Math.min((area.clientWidth-2*pad)/w,(area.clientHeight-2*pad)/h)));
+  const W=w*step,H=h*step,ctx=size(grid,W+2*pad,H+2*pad);
+  ctx.translate(pad,pad);
+  const rect=(color,x,y,a,b)=>{ctx.fillStyle=color;ctx.fillRect(x,y,a,b)};
+  rect("#33445c",0,0,W+1,H+1);
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+    const x=i*step,y=j*step,active=face.glyphs[letter][j][i]==="1";
+    rect(active?"#fff1cd":(i+j)%2?"#131f31":"#152237",x+1,y+1,step-1,step-1);
+    if(step>=15&&active)rect("#e6d6ad",x+1,y+step-2,step-1,2);
+  }
+  for(let i=0;i<=w;i++){
+    rect("#6d859c",step*i,-5,1,3);rect("#6d859c",step*i,H+3,1,3);
+  }
+  for(let j=1;j<h;j++){
+    rect("#6d859c",-5,step*j,3,1);rect("#6d859c",W+3,step*j,3,1);
+  }
+  for(const [y,color] of [[0,"#55e5df"],[H,"#ffc56a"]]){
+    rect(color,-10,y,W+21,1);
+    for(const x of [-11,W+9])rect(color,x,y-2,3,5);
+  }
+  if(hover){
+    const [x,y]=hover;
+    rect(draw?"#59e6de80":"#f6808070",x*step+1,y*step+1,step-1,step-1);
+    ctx.strokeStyle=draw?"#43eee6":"#ff8277";ctx.lineWidth=2;
+    ctx.strokeRect(x*step+1,y*step+1,step-2,step-2);
+  }
+}
+function updateTools(){
+  const {back,forward}=historyByFace.get(face);
+  $("undo").disabled=!back.length;$("redo").disabled=!forward.length;
+  $("paste").disabled=!clipboard||clipboard.length!==face.height||clipboard[0].length!==face.width;
+  $("restore").disabled=face.glyphs[letter].join("")===original[$("face").selectedIndex][letter].join("");
+}
+function renderEdit(){
+  drawGrid();miniature($('glyphs').querySelector('[aria-pressed=true]'),letter);updateTools();refresh();
+}
+function commit(before){
+  const after=face.glyphs[letter];
+  if(before.join("")!==after.join("")){
+    const {back,forward}=historyByFace.get(face);
+    back.push({letter,before,after});if(back.length>100)back.shift();forward.length=0;
+  }
+  updateTools();
+}
+function change(rows){
+  const before=face.glyphs[letter];face.glyphs[letter]=rows;commit(before);renderEdit();
+}
+function travel(undo){
+  if(stroke)return;
+  const {back,forward}=historyByFace.get(face);
+  const entry=(undo?back:forward).pop();
+  if(entry){
+    (undo?forward:back).push(entry);
+    face.glyphs[entry.letter]=undo?entry.before:entry.after;
+    choose(entry.letter);refresh();
+  }
+}
+function gridPoint(e){
+  const el=$("grid"),box=el.getBoundingClientRect();
+  const x=Math.floor(((e.clientX-box.left)*el.width/box.width-pad)/step);
+  const y=Math.floor(((e.clientY-box.top)*el.height/box.height-pad)/step);
+  return x>=0&&y>=0&&x<face.width&&y<face.height?[x,y]:null;
+}
+function dot(rows,x,y,bit){rows[y]=rows[y].slice(0,x)+bit+rows[y].slice(x+1)}
+function paintTo([x,y]){
+  const rows=face.glyphs[letter].slice(),[a,b]=stroke.last;
+  const n=Math.max(1,Math.abs(x-a),Math.abs(y-b));
+  for(let i=1;i<=n;i++)dot(rows,Math.round(a+(x-a)*i/n),Math.round(b+(y-b)*i/n),stroke.bit);
+  stroke.last=[x,y];face.glyphs[letter]=rows;renderEdit();
+}
+function tools(){
+  const grid=$("grid");
+  function mode(pencil){draw=pencil;pressed($("pen"),draw);pressed($("eraser"),!draw);drawGrid()}
+  $("pen").onclick=()=>mode(true);$("eraser").onclick=()=>mode(false);
+  grid.oncontextmenu=e=>e.preventDefault();
+  grid.onpointerdown=e=>{
+    if(stroke||![0,2].includes(e.button))return;
+    const p=gridPoint(e);if(!p)return;
+    grid.setPointerCapture(e.pointerId);
+    const before=face.glyphs[letter],lit=before[p[1]][p[0]]==="1";
+    stroke={id:e.pointerId,before,bit:draw&&!lit&&e.button!==2?"1":"0",last:p};
+    cursor=p;hover=p;paintTo(p);
+  };
+  grid.onpointermove=e=>{
+    if(stroke&&stroke.id!==e.pointerId)return;
+    const p=gridPoint(e);
+    if(String(p)===String(hover))return;
+    hover=p;
+    if(stroke&&p)paintTo(p);else drawGrid();
+  };
+  grid.onpointerleave=()=>{hover=null;drawGrid()};
+  grid.onlostpointercapture=grid.onpointercancel=grid.onpointerup=e=>{
+    if(stroke&&stroke.id===e.pointerId){commit(stroke.before);stroke=null;hover=null;drawGrid();}
+  };
+  grid.onfocus=()=>{if(grid.matches(":focus-visible")){hover=cursor;drawGrid()}};
+  grid.onblur=grid.onpointerleave;
+  grid.onkeydown=e=>{
+    let [x,y]=cursor;
+    if(e.key==="ArrowLeft")x--;else if(e.key==="ArrowRight")x++;else if(e.key==="ArrowUp")y--;else if(e.key==="ArrowDown")y++;
+    else if(e.key===" "){
+      const rows=face.glyphs[letter].slice();dot(rows,x,y,rows[y][x]==="1"?"0":"1");change(rows);
+    }else return;
+    e.preventDefault();cursor=hover=[Math.max(0,Math.min(x,face.width-1)),Math.max(0,Math.min(y,face.height-1))];drawGrid();
+  };
+  document.onkeydown=e=>{
+    if(document.querySelector("dialog[open]")||/^(SELECT|TEXTAREA|INPUT)$/.test(e.target.tagName)||stroke)return;
+    const k=e.key.toLowerCase();
+    if(e.ctrlKey||e.metaKey){
+      if(k==="z"||k==="y"){e.preventDefault();travel(k==="z"&&!e.shiftKey);}
+    }else if(k==="p"||k==="e")mode(k==="p");
+  };
+  $("undo").onclick=()=>travel(true);$("redo").onclick=()=>travel(false);
+  $("restore").onclick=()=>change(original[$("face").selectedIndex][letter]);
+  $("clear").onclick=()=>change(Array(face.height).fill("0".repeat(face.width)));
+  $("flipX").onclick=()=>change(face.glyphs[letter].map(s=>[...s].reverse().join("")));
+  $("flipY").onclick=()=>change(face.glyphs[letter].slice().reverse());
+  $("copy").onclick=()=>{clipboard=face.glyphs[letter].slice();updateTools();say("Copied "+label(letter)+". Paste into another glyph of the same size.")};
+  $("paste").onclick=()=>change(clipboard.slice());
+  for(const btn of document.querySelectorAll("[data-move]"))btn.onclick=()=>{
+    const [dx,dy]=btn.dataset.move.split(",").map(Number),rows=face.glyphs[letter];
+    change(rows.map((r,y)=>[...r].map((v,x)=>rows[y-dy]?.[x-dx]||"0").join("")));
+  };
+}
+function start(){
+  for(const f of faces)$("face").add(new Option(f.name));
+  $("face").onchange=()=>chooseFont($("face").selectedIndex);
+  $("text").value="STARFALL";
+  for(const [name,color] of [["Ivory","#fff1cd"],["Gold","#ffcb69"],["Coral","#ff837d"],["Mint","#65f1cd"],["Lilac","#c2a3ff"]]){
+    const sw=create("button");
+    sw.title=name;sw.setAttribute("aria-label",name);sw.style.backgroundColor=sw.dataset.color=color;
+    sw.onclick=()=>{$("color").value=color;refresh()};
+    $("swatches").insertBefore(sw,$("swatches").lastElementChild);
+  }
+  for(const id of ["text","scale","spacing","shadow","outline","color"]){
+    $(id).oninput=()=>{if(id==="text")showAtlas=false;refresh()};
+  }
+  $("live").onclick=()=>{showAtlas=false;refresh()};
+  $("atlasView").onclick=()=>{showAtlas=true;refresh()};
+  $("preview").onclick=e=>{
+    if(!showAtlas)return;
+    const box=e.target.getBoundingClientRect();
+    const i=Math.floor(16*(e.clientX-box.left)/box.width)+16*Math.floor((e.clientY-box.top)/box.height*sheet.image.height/(sheet.h+2));
+    const ch=[...sheet.cells.keys()][i];if(ch)choose(ch);
+  };
+  $("scene").onchange=updateStage;
+  $("expand").onclick=enlarge;
+  $("banner").onclick=()=>savePNG(banner,"title_preview.png");
+  $("help").onclick=()=>$("guide").showModal();
+  for(const btn of document.querySelectorAll(".close"))btn.onclick=()=>btn.closest("dialog").close();
+  for(const dialog of document.querySelectorAll("dialog"))dialog.addEventListener("click",e=>{
+    const box=dialog.getBoundingClientRect();
+    if(e.target===dialog&&(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom))dialog.close();
+  });
+  tools();setupEdition();chooseFont(0);
+  new ResizeObserver(drawGrid).observe($("area"));
+  new ResizeObserver(updateStage).observe($("viewport"));
+  new ResizeObserver(()=>{if($("large").open)fit($("lightbox").lastElementChild,$("lightbox"))}).observe($("lightbox"));
+}
+
+function setupEdition(){
+  $("locked").onclick=()=>$("offer").showModal();
+  $("atlas").onclick=()=>savePNG(makeAtlas().image,"font_atlas_free.png");
+}
+
+start();
+</script>
+</body></html>
